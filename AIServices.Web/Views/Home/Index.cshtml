@@ -1,0 +1,245 @@
+@{
+    ViewData["Title"] = "خانه";
+}
+
+<!-- ══ HERO ══ -->
+<section class="hero-section">
+    <div class="hero-grid"></div>
+    <div class="container position-relative" style="z-index:2;">
+        <div class="row align-items-center gy-5">
+
+            <!-- Left Content -->
+            <div class="col-lg-6">
+                <div class="hero-tag mb-4">
+                    <span style="width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;animation:pulse 2s infinite;"></span>
+                    پلتفرم هوش مصنوعی پیشرفته
+                </div>
+
+                <h1 class="hero-title">
+                    خلاقیت بی‌نهایت<br>
+                    با <span class="gold-text">قدرت AI</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    تولید محتوا، طراحی لوگو، رزومه حرفه‌ای، پست اینستاگرام و اسکریپت ویدیو —
+                    همه با Claude AI، در چند ثانیه.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mb-5">
+                    <a asp-controller="AI" asp-action="Content" class="btn-luxury">
+                        <i class="fas fa-rocket"></i> شروع رایگان
+                    </a>
+                    <a asp-controller="Chat" asp-action="Index" class="btn-outline-luxury">
+                        <i class="fas fa-message"></i> چت با AI
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="hero-stats">
+                    <div class="row g-4">
+                        <div class="col-4">
+                            <div class="stat-number">۵</div>
+                            <div class="stat-label">سرویس هوشمند</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-number">AI</div>
+                            <div class="stat-label">Claude Powered</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-number">۲۴/۷</div>
+                            <div class="stat-label">همیشه در دسترس</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Orb -->
+            <div class="col-lg-6 d-none d-lg-flex justify-content-center">
+                <div class="hero-orb">
+                    <div class="hero-orb-icon">🤖</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<hr class="gold-divider">
+
+<!-- ══ SERVICES ══ -->
+<section id="services" style="padding: 6rem 0;">
+    <div class="container">
+
+        <div class="text-center mb-5 fade-up">
+            <span class="section-tag mb-3 d-inline-flex">
+                <i class="fas fa-layer-group"></i>&nbsp; سرویس‌های ما
+            </span>
+            <h2 class="section-title mt-3">ابزارهای هوشمند برای هر نیاز</h2>
+            <p class="section-sub mt-2">پشتیبانی‌شده توسط Claude Sonnet — پیشرفته‌ترین AI دنیا</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Content Generation -->
+            <div class="col-md-6 col-lg-4 fade-up">
+                <a asp-controller="AI" asp-action="Content" class="service-card h-100">
+                    <div class="service-icon">✍️</div>
+                    <div class="service-title">تولید محتوا</div>
+                    <div class="service-desc">مقاله، پست وبلاگ، توضیحات محصول، ایمیل مارکتینگ و هر نوع متنی را در چند ثانیه با کیفیت بالا تولید کنید.</div>
+                    <div>
+                        <span class="service-tag">مقاله</span>
+                        <span class="service-tag">بلاگ</span>
+                        <span class="service-tag">تبلیغات</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Logo Design -->
+            <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:.1s">
+                <a asp-controller="AI" asp-action="Logo" class="service-card h-100">
+                    <div class="service-icon">🎨</div>
+                    <div class="service-title">طراحی لوگو</div>
+                    <div class="service-desc">کانسپت حرفه‌ای لوگو با پالت رنگی کامل، سبک تایپوگرافی و دستورالعمل بصری برای برند شما.</div>
+                    <div>
+                        <span class="service-tag">برندینگ</span>
+                        <span class="service-tag">هویت بصری</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Resume Builder -->
+            <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:.2s">
+                <a asp-controller="AI" asp-action="Resume" class="service-card h-100">
+                    <div class="service-icon">📄</div>
+                    <div class="service-title">رزومه هوشمند</div>
+                    <div class="service-desc">رزومه حرفه‌ای ATS-Friendly به فارسی یا انگلیسی با فرمت‌بندی استاندارد بین‌المللی.</div>
+                    <div>
+                        <span class="service-tag">فارسی</span>
+                        <span class="service-tag">ATS-Friendly</span>
+                        <span class="service-tag">بین‌المللی</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Instagram -->
+            <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:.3s">
+                <a asp-controller="AI" asp-action="Instagram" class="service-card h-100">
+                    <div class="service-icon">📸</div>
+                    <div class="service-title">پست اینستاگرام</div>
+                    <div class="service-desc">کپشن جذاب، هشتگ‌های هدفمند و ۳ نسخه جایگزین برای هر پست اینستاگرام به صورت خودکار.</div>
+                    <div>
+                        <span class="service-tag">کپشن</span>
+                        <span class="service-tag">هشتگ</span>
+                        <span class="service-tag">ویروسی</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Chat -->
+            <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:.35s">
+                <a asp-controller="Chat" asp-action="Index" class="service-card h-100">
+                    <div class="service-icon">💬</div>
+                    <div class="service-title">چت با هوش مصنوعی</div>
+                    <div class="service-desc">مستقیم با Claude صحبت کن — سوال بپرس، کد بنویس، محتوا بساز یا هر کمکی که نیاز داری بخواه. streaming زنده.</div>
+                    <div>
+                        <span class="service-tag">Streaming</span>
+                        <span class="service-tag">Markdown</span>
+                        <span class="service-tag">تاریخچه</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Video Script -->
+            <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:.4s">
+                <a asp-controller="AI" asp-action="Video" class="service-card h-100">
+                    <div class="service-icon">🎬</div>
+                    <div class="service-title">اسکریپت ویدیو</div>
+                    <div class="service-desc">اسکریپت کامل ویدیو با تایم‌کد، نریشن، توضیح صحنه و پیشنهاد B-Roll برای یوتیوب و ریلز.</div>
+                    <div>
+                        <span class="service-tag">یوتیوب</span>
+                        <span class="service-tag">ریلز</span>
+                        <span class="service-tag">شورتز</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- CTA Card -->
+            <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:.5s">
+                <div class="service-card h-100 align-items-center justify-content-center text-center"
+                     style="background: linear-gradient(145deg, rgba(201,168,76,0.06), rgba(201,168,76,0.02)); border-color: rgba(201,168,76,0.2);">
+                    <div style="font-size:3rem; margin-bottom:1rem; filter:drop-shadow(0 0 20px rgba(201,168,76,0.3));">✨</div>
+                    <div class="service-title">آماده شروع هستید؟</div>
+                    <div class="service-desc mb-4">۱۰ درخواست رایگان برای تجربه کامل</div>
+                    <a asp-controller="AI" asp-action="Content" class="btn-ai" style="border-radius:10px;">
+                        <i class="fas fa-rocket"></i> شروع رایگان
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<hr class="gold-divider">
+
+<!-- ══ HOW IT WORKS ══ -->
+<section style="padding: 5rem 0;">
+    <div class="container">
+        <div class="text-center mb-5 fade-up">
+            <span class="section-tag mb-3 d-inline-flex">
+                <i class="fas fa-route"></i>&nbsp; چگونه کار می‌کند؟
+            </span>
+            <h2 class="section-title mt-3">سه قدم تا نتیجه</h2>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            @foreach (var (icon, num, title, desc) in new[] {
+                ("🎯", "۱", "انتخاب سرویس", "سرویس مورد نظر خود را از میان ۵ ابزار هوشمند انتخاب کنید"),
+                ("✏️", "۲", "وارد کردن اطلاعات", "موضوع، جزئیات و تنظیمات دلخواه خود را وارد کنید"),
+                ("⚡", "۳", "دریافت نتیجه", "در چند ثانیه نتیجه حرفه‌ای خود را دریافت و کپی کنید")
+            })
+            {
+                <div class="col-md-4 fade-up text-center">
+                    <div style="position:relative; display:inline-block; margin-bottom:1.2rem;">
+                        <div style="width:80px;height:80px;border-radius:50%;background:rgba(201,168,76,0.07);border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto;">@icon</div>
+                        <span style="position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#0D0B07;font-size:0.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;">@num</span>
+                    </div>
+                    <h5 style="color:var(--text-prime);font-weight:700;margin-bottom:.5rem;">@title</h5>
+                    <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7;">@desc</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    if (window.scrollY > 50) {
+        nav.style.boxShadow = '0 4px 40px rgba(0,0,0,0.6)';
+    } else {
+        nav.style.boxShadow = 'none';
+    }
+});
+</script>
+
+<style>
+@@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(0.8); }
+}
+</style>
+}

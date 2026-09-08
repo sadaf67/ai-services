@@ -1,0 +1,118 @@
+@{
+    ViewData["Title"] = "طراحی لوگو";
+}
+
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="ai-spinner"></div>
+    <p>در حال طراحی کانسپت لوگو...</p>
+    <small>Claude AI در حال پردازش است</small>
+</div>
+
+<div class="page-header">
+    <div class="container">
+        <div class="d-flex align-items-center gap-3">
+            <div class="page-icon">🎨</div>
+            <div>
+                <h1>طراحی لوگو با هوش مصنوعی</h1>
+                <p>کانسپت حرفه‌ای، پالت رنگی کامل و دستورالعمل بصری برای برند شما</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row g-4">
+
+        <div class="col-lg-5">
+            <div class="ai-form-card">
+                <h5><i class="fas fa-palette me-2" style="color:var(--gold)"></i>اطلاعات برند</h5>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert-luxury">
+                        @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        { <div><i class="fas fa-circle-exclamation me-2"></i>@e.ErrorMessage</div> }
+                    </div>
+                }
+
+                <form method="post" id="aiForm">
+                    <div class="mb-3">
+                        <label class="form-label">نام برند</label>
+                        <input type="text" name="brandName" class="form-control"
+                               placeholder="مثال: تکنو، آرمان، نوین، اطلس..." value="@ViewBag.BrandName" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">صنعت / حوزه فعالیت</label>
+                        <select name="industry" class="form-select">
+                            <option value="technology">💻 فناوری و IT</option>
+                            <option value="food">🍽️ غذا و رستوران</option>
+                            <option value="fashion">👗 مد و لباس</option>
+                            <option value="health">⚕️ سلامت و پزشکی</option>
+                            <option value="education">📚 آموزش</option>
+                            <option value="finance">💰 مالی و بانکی</option>
+                            <option value="real estate">🏢 املاک</option>
+                            <option value="sports">🏋️ ورزش</option>
+                            <option value="beauty">💄 زیبایی و آرایشی</option>
+                            <option value="retail">🛍️ خرده‌فروشی</option>
+                        </select>
+                    </div>
+                    <div class="mb-5">
+                        <label class="form-label">سبک طراحی</label>
+                        <select name="style" class="form-select">
+                            <option value="modern minimalist">✦ مدرن مینیمال</option>
+                            <option value="bold geometric">◆ هندسی پررنگ</option>
+                            <option value="elegant luxury">👑 لوکس و شیک</option>
+                            <option value="playful colorful">🎉 رنگارنگ و شاد</option>
+                            <option value="vintage retro">📻 قدیمی و رترو</option>
+                            <option value="tech futuristic">🚀 آینده‌نگر</option>
+                            <option value="natural organic">🌿 طبیعی و ارگانیک</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-ai">
+                        <i class="fas fa-wand-magic-sparkles"></i> طراحی کانسپت لوگو
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            @if (ViewBag.Result != null)
+            {
+                <div class="result-box">
+                    <button class="copy-btn" onclick="copyResult()">
+                        <i class="fas fa-copy me-1"></i>کپی
+                    </button>
+                    <div class="result-header">
+                        <div class="dot"></div>
+                        <span>کانسپت لوگو آماده است</span>
+                        <span style="margin-right:auto;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);color:var(--gold);border-radius:50px;padding:.15rem .6rem;font-size:.73rem;font-weight:600;">@ViewBag.BrandName</span>
+                    </div>
+                    <pre id="resultContent">@ViewBag.Result</pre>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div class="empty-icon">🎨</div>
+                    <p>کانسپت لوگو اینجا نمایش داده می‌شود</p>
+                    <small>شامل توضیحات بصری، پالت رنگ و prompt طراحی</small>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.getElementById('aiForm').addEventListener('submit', () =>
+    document.getElementById('loadingOverlay').classList.add('active'));
+function copyResult() {
+    navigator.clipboard.writeText(document.getElementById('resultContent').textContent).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check me-1"></i>کپی شد!';
+        setTimeout(() => btn.innerHTML = orig, 2000);
+    });
+}
+</script>
+}

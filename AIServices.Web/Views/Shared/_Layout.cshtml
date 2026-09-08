@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — هوش مصنوعی ایران</title>
+    <meta name="description" content="پلتفرم هوش مصنوعی برای تولید محتوا، طراحی لوگو، رزومه‌ساز، پست اینستاگرام و ساخت ویدیو">
+
+    <!-- Bootstrap RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <!-- Favicon placeholder -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+
+    <!-- ══ NAVBAR ══ -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-brain" style="-webkit-text-fill-color: var(--gold);"></i>
+                هوش مصنوعی ایران
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navMenu"
+                    style="color: var(--gold);">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav me-auto gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="AI" asp-action="Content">
+                            <i class="fas fa-pen-nib me-1" style="color:var(--gold);font-size:.8rem;"></i>تولید محتوا
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="AI" asp-action="Logo">
+                            <i class="fas fa-palette me-1" style="color:var(--gold);font-size:.8rem;"></i>طراحی لوگو
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="AI" asp-action="Resume">
+                            <i class="fas fa-file-user me-1" style="color:var(--gold);font-size:.8rem;"></i>رزومه‌ساز
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="AI" asp-action="Instagram">
+                            <i class="fab fa-instagram me-1" style="color:var(--gold);font-size:.8rem;"></i>اینستاگرام
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="AI" asp-action="Video">
+                            <i class="fas fa-clapperboard me-1" style="color:var(--gold);font-size:.8rem;"></i>ساخت ویدیو
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Chat" asp-action="Index">
+                            <i class="fas fa-message me-1" style="color:var(--gold);font-size:.8rem;"></i>چت AI
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="d-flex gap-2 align-items-center">
+                    <a asp-controller="Chat" asp-action="Index"
+                       style="display:inline-flex;align-items:center;gap:.5rem;background:transparent;border:1px solid rgba(201,168,76,0.25);color:var(--gold);border-radius:8px;padding:.45rem 1rem;font-size:.83rem;font-weight:600;text-decoration:none;transition:all .3s ease;"
+                       onmouseover="this.style.background='rgba(201,168,76,0.1)'"
+                       onmouseout="this.style.background='transparent'">
+                        <i class="fas fa-message" style="font-size:.75rem;"></i> چت
+                    </a>
+                    <a asp-controller="AI" asp-action="Content"
+                       style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);color:var(--gold);border-radius:8px;padding:.45rem 1.1rem;font-size:.83rem;font-weight:700;text-decoration:none;transition:all .3s ease;"
+                       onmouseover="this.style.background='rgba(201,168,76,0.2)'"
+                       onmouseout="this.style.background='rgba(201,168,76,0.1)'">
+                        <i class="fas fa-rocket" style="font-size:.75rem;"></i> شروع رایگان
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══ MAIN ══ -->
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- ══ FOOTER ══ -->
+    <footer class="footer-dark">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-end mb-3 mb-md-0">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain me-2"></i>هوش مصنوعی ایران
+                    </div>
+                    <div style="font-size:.82rem; color: var(--text-dim); margin-top:.3rem;">
+                        ابزارهای هوشمند برای خلاقیت بی‌نهایت
+                    </div>
+                </div>
+                <div class="col-md-6 text-center text-md-start">
+                    <div class="d-flex justify-content-center justify-content-md-start gap-4 mb-2">
+                        <a asp-controller="AI" asp-action="Content" style="color:var(--text-muted);font-size:.82rem;text-decoration:none;">تولید محتوا</a>
+                        <a asp-controller="AI" asp-action="Logo" style="color:var(--text-muted);font-size:.82rem;text-decoration:none;">طراحی لوگو</a>
+                        <a asp-controller="AI" asp-action="Resume" style="color:var(--text-muted);font-size:.82rem;text-decoration:none;">رزومه‌ساز</a>
+                        <a asp-controller="AI" asp-action="Instagram" style="color:var(--text-muted);font-size:.82rem;text-decoration:none;">اینستاگرام</a>
+                    </div>
+                    <div style="font-size:.75rem; color: var(--text-dim);">
+                        &copy; 1403 — پشتیبانی‌شده توسط Claude AI
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

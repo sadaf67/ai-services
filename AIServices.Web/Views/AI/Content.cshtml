@@ -1,0 +1,108 @@
+@{
+    ViewData["Title"] = "تولید محتوا";
+}
+
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="ai-spinner"></div>
+    <p>در حال تولید محتوا...</p>
+    <small>Claude AI در حال پردازش است</small>
+</div>
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <div class="d-flex align-items-center gap-3">
+            <div class="page-icon">✍️</div>
+            <div>
+                <h1>تولید محتوا با هوش مصنوعی</h1>
+                <p>مقاله، بلاگ، توضیحات محصول، ایمیل مارکتینگ و هر نوع متنی</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row g-4">
+
+        <!-- Form -->
+        <div class="col-lg-5">
+            <div class="ai-form-card">
+                <h5><i class="fas fa-sliders me-2" style="color:var(--gold)"></i>مشخصات محتوا</h5>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert-luxury">
+                        @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        { <div><i class="fas fa-circle-exclamation me-2"></i>@e.ErrorMessage</div> }
+                    </div>
+                }
+
+                <form method="post" id="aiForm">
+                    <div class="mb-4">
+                        <label class="form-label">موضوع یا دستور شما</label>
+                        <textarea name="prompt" class="form-control" rows="6"
+                            placeholder="مثال: یه مقاله ۶۰۰ کلمه‌ای درباره مزایای مدیتیشن روزانه بنویس..."
+                            required>@ViewBag.Prompt</textarea>
+                    </div>
+                    <div class="mb-5">
+                        <label class="form-label">لحن محتوا</label>
+                        <select name="tone" class="form-select">
+                            <option value="professional">⚡ حرفه‌ای</option>
+                            <option value="casual">😊 دوستانه و صمیمی</option>
+                            <option value="formal">🎩 رسمی</option>
+                            <option value="creative">🎨 خلاقانه</option>
+                            <option value="persuasive">🎯 متقاعدکننده</option>
+                            <option value="educational">📚 آموزشی</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-ai">
+                        <i class="fas fa-wand-magic-sparkles"></i> تولید محتوا
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Result -->
+        <div class="col-lg-7">
+            @if (ViewBag.Result != null)
+            {
+                <div class="result-box">
+                    <button class="copy-btn" onclick="copyResult()">
+                        <i class="fas fa-copy me-1"></i>کپی متن
+                    </button>
+                    <div class="result-header">
+                        <div class="dot"></div>
+                        <span>محتوا با موفقیت تولید شد</span>
+                        <span style="margin-right:auto; font-size:.75rem; color:var(--text-muted);">@DateTime.Now.ToString("HH:mm")</span>
+                    </div>
+                    <pre id="resultContent">@ViewBag.Result</pre>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div class="empty-icon">✍️</div>
+                    <p>نتیجه اینجا نمایش داده می‌شود</p>
+                    <small>موضوع را وارد کنید و دکمه تولید را بزنید</small>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.getElementById('aiForm').addEventListener('submit', () =>
+    document.getElementById('loadingOverlay').classList.add('active'));
+
+function copyResult() {
+    navigator.clipboard.writeText(document.getElementById('resultContent').textContent).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check me-1"></i>کپی شد!';
+        btn.style.color = '#43E97B';
+        setTimeout(() => { btn.innerHTML = orig; btn.style.color = ''; }, 2000);
+    });
+}
+</script>
+}

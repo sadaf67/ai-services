@@ -1,0 +1,109 @@
+@{
+    ViewData["Title"] = "اسکریپت ویدیو";
+}
+
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="ai-spinner"></div>
+    <p>در حال نوشتن اسکریپت...</p>
+    <small>Claude AI در حال پردازش است</small>
+</div>
+
+<div class="page-header">
+    <div class="container">
+        <div class="d-flex align-items-center gap-3">
+            <div class="page-icon">🎬</div>
+            <div>
+                <h1>اسکریپت ویدیو با هوش مصنوعی</h1>
+                <p>اسکریپت کامل با تایم‌کد، نریشن، توضیحات صحنه و B-Roll</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="ai-form-card">
+                <h5><i class="fas fa-clapperboard me-2" style="color:var(--gold)"></i>مشخصات ویدیو</h5>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert-luxury">
+                        @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        { <div><i class="fas fa-circle-exclamation me-2"></i>@e.ErrorMessage</div> }
+                    </div>
+                }
+
+                <form method="post" id="aiForm">
+                    <div class="mb-3">
+                        <label class="form-label">موضوع ویدیو</label>
+                        <input type="text" name="topic" class="form-control"
+                               placeholder="مثال: ۵ ترفند برتر یادگیری سریع زبان انگلیسی" value="@ViewBag.Topic" required />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">مدت زمان ویدیو</label>
+                        <select name="duration" class="form-select">
+                            <option value="30">⚡ ۳۰ ثانیه — ریلز / شورتز</option>
+                            <option value="60">▶ ۱ دقیقه</option>
+                            <option value="180">▶ ۳ دقیقه</option>
+                            <option value="300" selected>▶ ۵ دقیقه</option>
+                            <option value="600">▶ ۱۰ دقیقه</option>
+                            <option value="900">▶ ۱۵ دقیقه</option>
+                        </select>
+                    </div>
+
+                    <div class="form-sub-section mb-5">
+                        <p style="color:var(--text-muted);font-size:.82rem;margin:0;line-height:1.7;">
+                            <i class="fas fa-circle-info me-2" style="color:var(--gold);"></i>
+                            اسکریپت شامل: <strong style="color:var(--text-prime)">هوک اول ۵ ثانیه</strong>،
+                            بخش‌بندی با تایم‌کد، نریشن کامل، توضیح صحنه‌ها و CTA نهایی خواهد بود.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="btn-ai">
+                        <i class="fas fa-wand-magic-sparkles"></i> ساخت اسکریپت ویدیو
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            @if (ViewBag.Result != null)
+            {
+                <div class="result-box">
+                    <button class="copy-btn" onclick="copyResult()">
+                        <i class="fas fa-copy me-1"></i>کپی
+                    </button>
+                    <div class="result-header">
+                        <div class="dot"></div>
+                        <span>اسکریپت ویدیو آماده است</span>
+                    </div>
+                    <pre id="resultContent">@ViewBag.Result</pre>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div class="empty-icon">🎬</div>
+                    <p>اسکریپت ویدیو اینجا نمایش داده می‌شود</p>
+                    <small>شامل تایم‌کد، نریشن، توضیح صحنه و B-Roll</small>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.getElementById('aiForm').addEventListener('submit', () =>
+    document.getElementById('loadingOverlay').classList.add('active'));
+function copyResult() {
+    navigator.clipboard.writeText(document.getElementById('resultContent').textContent).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check me-1"></i>کپی شد!';
+        setTimeout(() => btn.innerHTML = orig, 2000);
+    });
+}
+</script>
+}

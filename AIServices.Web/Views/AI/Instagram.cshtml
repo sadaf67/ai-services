@@ -1,0 +1,106 @@
+@{
+    ViewData["Title"] = "پست اینستاگرام";
+}
+
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="ai-spinner"></div>
+    <p>در حال ساخت پست اینستاگرام...</p>
+    <small>Claude AI در حال پردازش است</small>
+</div>
+
+<div class="page-header">
+    <div class="container">
+        <div class="d-flex align-items-center gap-3">
+            <div class="page-icon">📸</div>
+            <div>
+                <h1>پست اینستاگرام خودکار</h1>
+                <p>کپشن جذاب، ایموجی هوشمند و هشتگ‌های هدفمند</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="ai-form-card">
+                <h5><i class="fab fa-instagram me-2" style="color:var(--gold)"></i>مشخصات پست</h5>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert-luxury">
+                        @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        { <div><i class="fas fa-circle-exclamation me-2"></i>@e.ErrorMessage</div> }
+                    </div>
+                }
+
+                <form method="post" id="aiForm">
+                    <div class="mb-3">
+                        <label class="form-label">موضوع پست</label>
+                        <input type="text" name="topic" class="form-control"
+                               placeholder="مثال: معرفی محصول جدید، نکته انگیزشی..." value="@ViewBag.Topic" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">هشتگ‌های پیشنهادی <span style="color:var(--text-dim)">(اختیاری)</span></label>
+                        <input type="text" name="hashtags" class="form-control"
+                               placeholder="#موفقیت #هوش_مصنوعی #تکنولوژی" />
+                    </div>
+                    <div class="mb-5">
+                        <label class="form-label">لحن پست</label>
+                        <select name="tone" class="form-select">
+                            <option value="casual">😊 دوستانه و صمیمی</option>
+                            <option value="professional">💼 حرفه‌ای</option>
+                            <option value="motivational">🔥 انگیزشی</option>
+                            <option value="humorous">😄 طنز</option>
+                            <option value="educational">📖 آموزشی</option>
+                            <option value="promotional">📣 تبلیغاتی</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-ai">
+                        <i class="fas fa-wand-magic-sparkles"></i> ساخت پست اینستاگرام
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            @if (ViewBag.Result != null)
+            {
+                <div class="result-box">
+                    <button class="copy-btn" onclick="copyResult()">
+                        <i class="fas fa-copy me-1"></i>کپی
+                    </button>
+                    <div class="result-header">
+                        <div class="dot"></div>
+                        <span>پست آماده انتشار است</span>
+                        <span style="margin-right:auto;font-size:.75rem;color:var(--text-muted);">شامل ۳ نسخه جایگزین</span>
+                    </div>
+                    <pre id="resultContent">@ViewBag.Result</pre>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div class="empty-icon">📸</div>
+                    <p>پست اینستاگرام اینجا نمایش داده می‌شود</p>
+                    <small>شامل کپشن، ایموجی و ۳ نسخه جایگزین</small>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.getElementById('aiForm').addEventListener('submit', () =>
+    document.getElementById('loadingOverlay').classList.add('active'));
+function copyResult() {
+    navigator.clipboard.writeText(document.getElementById('resultContent').textContent).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check me-1"></i>کپی شد!';
+        setTimeout(() => btn.innerHTML = orig, 2000);
+    });
+}
+</script>
+}
