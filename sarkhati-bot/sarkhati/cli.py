@@ -22,14 +22,15 @@ log = logging.getLogger("sarkhati")
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sarkhati", description="ربات سرخطی — فاز ۱")
-    p.add_argument("command", nargs="?", default="ui", choices=["ui", "check", "sim"],
-                   help="ui: اجرای برنامه | check: بررسی ساعت و پروفایل | sim: فقط شبیه‌ساز")
+    p.add_argument("command", nargs="?", default="ui", choices=["ui", "check", "sim", "inspect"],
+                   help="ui: اجرای برنامه | check: بررسی ساعت و پروفایل | sim: فقط شبیه‌ساز | inspect: کمک به پر کردن پروفایل")
     p.add_argument("--profile", default="panel_profile.json", help="مسیر پروفایل پنل")
     p.add_argument("--sim", action="store_true", help="استفاده از پنل شبیه‌ساز محلی (بدون ارتباط با کارگزاری)")
     p.add_argument("--port", type=int, default=8765, help="پورت فرم کنترل (فقط 127.0.0.1)")
     p.add_argument("--log-dir", default="logs")
     p.add_argument("--chromium-path", default=None, help="مسیر مرورگر Chromium/Chrome (اختیاری)")
     p.add_argument("--channel", default=None, help="مثلاً chrome یا msedge برای استفاده از مرورگر نصب‌شده")
+    p.add_argument("--url", default=None, help="فقط برای inspect: آدرس شروع")
     p.add_argument("--headless", action="store_true", help="فقط برای تست")
     p.add_argument("--no-open", action="store_true", help="فرم کنترل را خودکار باز نکن")
     return p
@@ -90,6 +91,42 @@ async def _run_ui(args) -> None:
             await sim.stop()
 
 
+async def _run_inspect(args) -> None:
+    from playwright.async_api import async_playwright
+    from .inspector import NetworkNotes, collect_elements, render_report
+    url = args.url
+    if not url:
+        try:
+            url = PanelProfile.load(args.profile).start_url
+        except ProfileError:
+            url = "about:blank"
+    async with async_playwright() as pw:
+        kw = {"headless": args.headless, "args": ["--no-sandbox"] if args.headless else []}
+        if args.chromium_path:
+            kw["executable_path"] = args.chromium_path
+        elif args.channel:
+            kw["channel"] = args.channel
+        browser = await pw.chromium.launch(**kw)
+        ctx = await browser.new_context(no_viewport=True)
+        net = NetworkNotes()
+        net.attach(ctx)
+        page = await ctx.new_page()
+        if url != "about:blank":
+            await page.goto(url)
+        print("۱) در مرورگر باز‌شده وارد حساب شوید و صفحه‌ی ثبت سفارش را باز کنید (رمز را فقط در همان مرورگر بزنید).")
+        await asyncio.to_thread(input, "   وقتی صفحه‌ی ثبت سفارش آماده بود Enter بزنید … ")
+        pages = [p for p in ctx.pages if not p.is_closed()]
+        page = pages[-1]
+        elements = await collect_elements(page)
+        print("۲) اختیاری: اگر می‌خواهید نمونه‌ی پاسخ سرور ثبت شود، خودتان یک سفارش دستی (با مسئولیت خودتان) بدهید.")
+        await asyncio.to_thread(input, "   Enter (بدون ثبت سفارش هم می‌توانید ادامه دهید) … ")
+        report = render_report(page.url, elements, net.items)
+        Path("inspect_report.md").write_text(report, encoding="utf-8")
+        print(report)
+        print("گزارش در inspect_report.md ذخیره شد. پیش از ارسال آن را مرور کنید.")
+        await browser.close()
+
+
 async def _run_sim(args) -> None:
     sim = await SimServer(port=args.port).start()
     print("شبیه‌ساز:", sim.base_url + "/login", " (Ctrl+C برای خروج)")
@@ -101,8 +138,9 @@ def main(argv=None) -> int:
     setup_console_logging()
     if args.command == "check":
         return cmd_check(args)
+    run = {"ui": _run_ui, "sim": _run_sim, "inspect": _run_inspect}[args.command]
     try:
-        asyncio.run(_run_ui(args) if args.command == "ui" else _run_sim(args))
+        asyncio.run(run(args))
     except ProfileError as e:
         print("خطا:", e, file=sys.stderr)
         return 2

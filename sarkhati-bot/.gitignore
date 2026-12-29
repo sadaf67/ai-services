@@ -6,3 +6,4 @@ logs/
 panel_profile.json
 .env
 .pytest_cache/
+inspect_report.md
