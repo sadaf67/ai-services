@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ربات سرخطی</title>
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --ink:#1b2430; --mut:#667085; --line:#d9dde3; --pri:#1f6feb; --bad:#c62828; --ok:#1b7f3b; --warn:#a15c00; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.7 Tahoma,"Segoe UI",sans-serif; }
+  header { background:#10243d; color:#fff; padding:14px 24px; display:flex; align-items:center; gap:14px; }
+  header h1 { margin:0; font-size:19px; } header small { color:#9fb3c8; }
+  main { max-width:980px; margin:20px auto; padding:0 16px; display:grid; grid-template-columns:1.15fr 1fr; gap:16px; }
+  @media (max-width:820px){ main{grid-template-columns:1fr;} }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .card h2 { margin:0 0 10px; font-size:16px; }
+  label { display:block; font-size:13px; color:var(--mut); margin:10px 0 3px; }
+  input[type=text], select { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; direction:ltr; text-align:right; }
+  input#symbol { direction:rtl; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .seg { display:flex; gap:8px; } .seg label { flex:1; margin:0; }
+  .seg input { display:none; }
+  .seg span { display:block; text-align:center; padding:9px; border:1px solid var(--line); border-radius:8px; cursor:pointer; color:var(--ink); font-size:15px; }
+  .seg input:checked + span.buy { background:#e6f4ea; border-color:var(--ok); color:var(--ok); font-weight:700; }
+  .seg input:checked + span.sell { background:#fdeaea; border-color:var(--bad); color:var(--bad); font-weight:700; }
+  .mode { margin-top:12px; padding:10px; border-radius:8px; background:#eef6ff; border:1px solid #bcd7ff; }
+  .mode.live { background:#fff4e5; border-color:#ffcf99; }
+  button { font:inherit; border:0; border-radius:8px; padding:10px 18px; cursor:pointer; background:var(--pri); color:#fff; }
+  button.sec { background:#e8ebf0; color:var(--ink); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  #stop { background:var(--bad); width:100%; font-size:20px; font-weight:700; padding:16px; margin-top:4px; }
+  .actions { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .errs { background:#fdeaea; border:1px solid #f3b5b5; color:#8a1c1c; padding:8px 12px; border-radius:8px; margin-top:10px; display:none; }
+  .kv { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; font-size:14px; }
+  .kv b { color:var(--mut); font-weight:400; }
+  .big { font:700 34px/1.2 Consolas,monospace; direction:ltr; text-align:center; margin:6px 0; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:99px; font-size:13px; background:#e8ebf0; }
+  .pill.waiting,.pill.sending { background:#e3f0ff; color:#0b4db0; } .pill.done { background:#e6f4ea; color:var(--ok); }
+  .pill.aborted,.pill.error { background:#fdeaea; color:var(--bad); }
+  #events { height:230px; overflow:auto; background:#0f1722; color:#d6e2f0; border-radius:8px; padding:8px 10px; font:12.5px/1.6 Consolas,Tahoma,monospace; }
+  #events .warn { color:#ffcf7a; } #events .error { color:#ff8f8f; }
+  dialog { border:0; border-radius:14px; padding:22px; max-width:520px; width:92%; box-shadow:0 10px 40px #0006; }
+  dialog::backdrop { background:#0008; }
+  .warnbox { background:#fff4e5; border:1px solid #ffcf99; color:#7a4a00; padding:8px 12px; border-radius:8px; margin:8px 0; font-size:14px; }
+  .note { font-size:12.5px; color:var(--mut); margin-top:8px; }
+</style>
+</head>
+<body>
+<header><h1>ربات سرخطی</h1><small>فاز ۱ — ارسال زمان‌بندی‌شده از مرورگر واقعی</small></header>
+<main>
+  <section class="card">
+    <h2>مشخصات سفارش</h2>
+    <label>نماد</label><input type="text" id="symbol" placeholder="مثلاً: وبملت" autocomplete="off">
+    <label>نوع سفارش</label>
+    <div class="seg">
+      <label><input type="radio" name="side" value="buy" checked><span class="buy">خرید</span></label>
+      <label><input type="radio" name="side" value="sell"><span class="sell">فروش</span></label>
+    </div>
+    <div class="row">
+      <div><label>قیمت</label><input type="text" id="price" inputmode="numeric" autocomplete="off"></div>
+      <div><label>تعداد سهم</label><input type="text" id="quantity" inputmode="numeric" autocomplete="off"></div>
+    </div>
+    <label>ساعت ارسال (وقت تهران، با دقت میلی‌ثانیه)</label>
+    <input type="text" id="send_time" placeholder="08:44:59.900" autocomplete="off">
+    <div class="row">
+      <div><label>تعداد درخواست پشت سر هم (۱ تا __MAX__)</label><input type="text" id="count" value="1" inputmode="numeric"></div>
+      <div><label>فاصله‌ی بین درخواست‌ها (حداقل __MININT__ میلی‌ثانیه)</label><input type="text" id="interval_ms" value="__MININT__" inputmode="numeric"></div>
+    </div>
+    <label>پیشرفته: جلو انداختن ارسال برای جبران تأخیر شبکه (میلی‌ثانیه)</label>
+    <input type="text" id="lead_ms" value="0" inputmode="numeric">
+    <div class="mode" id="modebox">
+      <label style="margin:0;color:inherit"><input type="checkbox" id="live"> ارسال <b>واقعی</b> (سفارش واقعی ثبت می‌شود)</label>
+      <div class="note" id="modenote">حالت آزمایشی: فرم پنل پر می‌شود و زمان‌بندی اجرا می‌شود، اما سفارشی ارسال نمی‌شود.</div>
+    </div>
+    <div class="errs" id="errs"></div>
+    <div class="actions">
+      <button id="go">شروع</button>
+      <button class="sec" id="sync">همگام‌سازی ساعت</button>
+    </div>
+    <div class="note">اول در مرورگر باز‌شده وارد حساب شوید و به صفحه‌ی ثبت سفارش بروید، بعد «شروع» را بزنید. مرورگر را کوچک (minimize) نکنید.</div>
+  </section>
+
+  <section style="display:grid;gap:16px;align-content:start">
+    <div class="card">
+      <h2>وضعیت <span class="pill" id="pill">آماده</span></h2>
+      <div class="big" id="count_down">--:--:--.---</div>
+      <div class="kv" id="kv"></div>
+    </div>
+    <button id="stop">⛔ توقف فوری</button>
+    <div class="card"><h2>گزارش</h2><div id="events"></div></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <h2 style="margin-top:0">تأیید ارسال <span id="dlgmode"></span></h2>
+  <div class="kv" id="dlgsum"></div>
+  <div id="dlgwarn"></div>
+  <div id="dlglive">
+    <div class="warnbox">این ارسال <b>واقعی</b> است. برای ادامه کلمه‌ی «<b>__WORD__</b>» را تایپ کنید.</div>
+    <input type="text" id="confirm" autocomplete="off" style="direction:rtl">
+  </div>
+  <div class="actions"><button id="ok">تأیید و شروع انتظار</button><button class="sec" id="cancel">انصراف</button></div>
+</dialog>
+
+<script>
+const TOKEN = "__TOKEN__", WORD = "__WORD__";
+const $ = id => document.getElementById(id);
+const hdr = {"Content-Type":"application/json", "X-Sarkhati-Token":TOKEN};
+let st = null, stAt = 0, fingerprint = null;
+
+async function api(path, body) {
+  const r = await fetch(path, {method: body === undefined ? "GET" : "POST", headers: hdr, body: body === undefined ? undefined : JSON.stringify(body)});
+  const j = await r.json().catch(() => ({errors:["پاسخ نامعتبر"]}));
+  if (!r.ok) throw j; return j;
+}
+function form() {
+  return {symbol:$("symbol").value, side:document.querySelector("input[name=side]:checked").value,
+    price:$("price").value, quantity:$("quantity").value, send_time:$("send_time").value,
+    count:$("count").value, interval_ms:$("interval_ms").value, lead_ms:$("lead_ms").value};
+}
+function showErr(list) { const e = $("errs"); if (!list || !list.length) { e.style.display = "none"; return; }
+  e.style.display = "block"; e.innerHTML = list.map(x => "• " + x.replace(/</g,"&lt;")).join("<br>"); }
+function kv(el, obj) { el.innerHTML = Object.entries(obj).map(([k,v]) => `<b>${k}</b><span>${String(v).replace(/</g,"&lt;")}</span>`).join(""); }
+
+$("live").onchange = () => { const l = $("live").checked; $("modebox").classList.toggle("live", l);
+  $("modenote").textContent = l ? "هشدار: در لحظه‌ی تعیین‌شده سفارش واقعی ارسال می‌شود. قبل از شروع خلاصه‌ی سفارش را تأیید می‌کنید."
+    : "حالت آزمایشی: فرم پنل پر می‌شود و زمان‌بندی اجرا می‌شود، اما سفارشی ارسال نمی‌شود."; };
+
+$("sync").onclick = async () => { $("sync").disabled = true; try { await api("/api/sync", {}); } catch(e) { showErr(e.errors); } $("sync").disabled = false; };
+
+$("go").onclick = async () => {
+  showErr(null);
+  try {
+    const live = $("live").checked;
+    const p = await api("/api/preview", {form: form(), live});
+    fingerprint = p.fingerprint;
+    kv($("dlgsum"), p.summary);
+    $("dlgwarn").innerHTML = p.warnings.map(w => `<div class="warnbox">${w}</div>`).join("");
+    $("dlglive").style.display = live ? "block" : "none"; $("confirm").value = "";
+    $("dlgmode").textContent = live ? "(واقعی)" : "(آزمایشی)";
+    $("dlg").showModal();
+  } catch (e) { showErr(e.errors); }
+};
+$("cancel").onclick = () => $("dlg").close();
+$("ok").onclick = async () => {
+  try {
+    await api("/api/start", {form: form(), live: $("live").checked, fingerprint, confirm: $("confirm").value});
+    $("dlg").close(); showErr(null);
+  } catch (e) { $("dlg").close(); showErr(e.errors); }
+};
+$("stop").onclick = () => api("/api/stop", {}).catch(() => {});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("dlg").open) $("stop").click(); });
+
+const FA = {idle:"آماده", preparing:"در حال آماده‌سازی", waiting:"در انتظار ساعت ارسال", sending:"در حال ارسال", done:"پایان", aborted:"متوقف شد", error:"خطا"};
+function fmt(ms) { const s = Math.max(0, ms) / 1000; const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+x.toFixed(3).padStart(6,"0"); }
+async function poll() {
+  try { st = await api("/api/state"); stAt = performance.now(); render(); } catch (e) { /* سرور بسته شده */ }
+  setTimeout(poll, 250);
+}
+function render() {
+  $("pill").textContent = FA[st.state] || st.state; $("pill").className = "pill " + st.state;
+  $("go").disabled = st.busy;
+  const o = {};
+  if (st.clock) { o["اختلاف ساعت سیستم"] = (st.clock.ok ? st.clock.offset_ms.toFixed(1) + " میلی‌ثانیه" : "ناموفق");
+    o["سرورهای NTP"] = st.clock.servers.length + " پاسخ‌دهنده" + (st.clock.ok ? "، پراکندگی " + st.clock.spread_ms.toFixed(1) + "ms" : ""); }
+  else o["ساعت"] = "هنوز همگام نشده";
+  if (st.target_text) o["ساعت برنامه‌ریزی‌شده"] = st.target_text;
+  if (st.message) o["پیام"] = st.message;
+  if (st.summary) { o["درخواست‌های اجراشده"] = st.summary.clicks + " از " + st.summary.requested;
+    o["میانگین خطای زمان‌بندی"] = st.summary.mean_error_ms + " ms"; o["بیشینه‌ی خطا"] = st.summary.max_abs_error_ms + " ms"; }
+  kv($("kv"), o);
+  const ev = $("events"), atBottom = ev.scrollTop + ev.clientHeight >= ev.scrollHeight - 20;
+  ev.innerHTML = st.events.map(e => `<div class="${e.level}">${e.t.slice(11)}  ${e.msg.replace(/</g,"&lt;")}</div>`).join("");
+  if (atBottom) ev.scrollTop = ev.scrollHeight;
+}
+setInterval(() => { if (st && st.target_true_ms && st.busy) {
+  const now = st.now_true_ms + (performance.now() - stAt); $("count_down").textContent = fmt(st.target_true_ms - now);
+} else $("count_down").textContent = "--:--:--.---"; }, 33);
+poll();
+</script>
+</body>
+</html>

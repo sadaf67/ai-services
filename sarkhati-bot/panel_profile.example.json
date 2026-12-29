@@ -1,0 +1,22 @@
+{
+  "_توضیح": "این فایل را به panel_profile.json کپی کنید و از روی DevTools پنل پر کنید. راهنما: PANEL_NEEDS.md. هیچ‌چیز حدس زده نشده؛ مقدار خالی یعنی «هنوز معلوم نیست».",
+  "name": "agah-online",
+  "login_url": "",
+  "order_page_url": "",
+
+  "symbol_input": "",
+  "symbol_suggestion": "",
+  "side_buy": "",
+  "side_sell": "",
+  "price_input": "",
+  "quantity_input": "",
+  "submit_button": "",
+  "confirm_button": "",
+
+  "order_request_url_contains": "",
+  "rejection_json_paths": [],
+  "rejection_body_contains": [],
+  "logged_out_url_contains": [],
+  "logged_out_selector": "",
+  "show_stop_overlay": true
+}
